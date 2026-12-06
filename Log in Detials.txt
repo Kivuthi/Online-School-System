@@ -1,0 +1,20 @@
+Administrator
+admin@examportal.com
+Admin@12345
+
+
+Teacher - James Mwangi 
+         james@examportal.com
+         James@2027
+
+Student Sylvia Mutuku
+        sylviam@examportal.com
+        1234567890
+
+
+briano@2026
+
+
+Full Name: Grace Wanjiku
+Email: grace@examportal.com
+Password: Grace@2026
