@@ -5,20 +5,20 @@ require_once "../includes/config.php";
 
 /*
 |--------------------------------------------------------------------------
-| PROTECT TEACHER PAGE
+| PROTECT ADMIN PAGE
 |--------------------------------------------------------------------------
 */
 
 if (
     !isset($_SESSION["user_id"]) ||
-    $_SESSION["role"] !== "teacher"
+    $_SESSION["role"] !== "admin"
 ) {
     header("Location: ../login.php");
     exit;
 }
 
-$teacher_id   = (int) $_SESSION["user_id"];
-$teacher_name = $_SESSION["full_name"] ?? "Teacher";
+$admin_id   = (int) $_SESSION["user_id"];
+$admin_name = $_SESSION["full_name"] ?? "Admin";
 
 $message = "";
 $message_type = "";
@@ -37,7 +37,7 @@ $exam_id = filter_input(
 );
 
 if (!$exam_id) {
-    header("Location: examinations.php?error=invalid_exam");
+    header("Location: exams.php?error=invalid_exam");
     exit;
 }
 
@@ -62,11 +62,11 @@ $subjects = $stmt->fetchAll();
 
 /*
 |--------------------------------------------------------------------------
-| GET TEACHER'S EXAMINATION
+| GET admin'S EXAMINATION
 |--------------------------------------------------------------------------
 |
 | created_by protection is important.
-| A teacher cannot edit another teacher's or administrator's examination.
+| A admin cannot edit another admin's or administrator's examination.
 |
 */
 
@@ -88,7 +88,7 @@ $stmt = $pdo->prepare("
 
 $stmt->execute([
     $exam_id,
-    $teacher_id
+    $admin_id
 ]);
 
 $exam = $stmt->fetch();
@@ -96,7 +96,7 @@ $exam = $stmt->fetch();
 
 /*
 |--------------------------------------------------------------------------
-| EXAM DOES NOT EXIST / DOES NOT BELONG TO TEACHER
+| EXAM DOES NOT EXIST / DOES NOT BELONG TO admin
 |--------------------------------------------------------------------------
 */
 
@@ -285,7 +285,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         $end_db,
 
                         $exam_id,
-                        $teacher_id
+                        $admin_id
 
                     ]);
 
@@ -297,7 +297,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     */
 
                     header(
-                        "Location: examinations.php?updated=1"
+                        "Location: exams.php?updated=1"
                     );
 
                     exit;
@@ -326,7 +326,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 | FORM VALUES
 |--------------------------------------------------------------------------
 |
-| If validation failed, keep what the teacher entered.
+| If validation failed, keep what the admin entered.
 | Otherwise display values currently stored in the database.
 |
 */
@@ -405,18 +405,18 @@ $form_end_time =
     >
 
     <title>
-        Edit Examination | Teacher Portal
+        Edit Examination | admin Portal
     </title>
 
 
     <link
         rel="stylesheet"
-        href="../css/admin-dashboard.css"
+        href="../CSS/admin-dashboard.css"
     >
 
     <link
         rel="stylesheet"
-        href="../css/admin-pages.css"
+        href="../CSS/admin-pages.css"
     >
 
 
@@ -560,7 +560,7 @@ $form_end_time =
                 </h2>
 
                 <span>
-                    Teacher Portal
+                    admin Portal
                 </span>
 
             </div>
@@ -597,7 +597,7 @@ $form_end_time =
 
 
             <a
-                href="examinations.php"
+                href="exams.php"
                 class="menu-item active"
             >
 
@@ -765,7 +765,7 @@ $form_end_time =
                     <?= htmlspecialchars(
                         strtoupper(
                             substr(
-                                $teacher_name,
+                                $admin_name,
                                 0,
                                 1
                             )
@@ -781,14 +781,14 @@ $form_end_time =
                     <strong>
 
                         <?= htmlspecialchars(
-                            $teacher_name
+                            $admin_name
                         ) ?>
 
                     </strong>
 
 
                     <span>
-                        Teacher
+                        admin
                     </span>
 
 
@@ -823,7 +823,7 @@ $form_end_time =
                 <i class="fa-solid fa-chevron-right"></i>
 
 
-                <a href="examinations.php">
+                <a href="exams.php">
 
                     Examinations
 
@@ -1406,7 +1406,7 @@ $form_end_time =
 
 
                     <a
-                        href="examinations.php"
+                        href="exams.php"
                         class="secondary-link-button"
                     >
 

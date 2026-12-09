@@ -264,7 +264,7 @@ $recent_exams = $stmt->fetchAll();
 
             </a>
 
-
+<!-- 
             <a
                 href="exams.php"
                 class="menu-item"
@@ -274,7 +274,7 @@ $recent_exams = $stmt->fetchAll();
 
                 <span>Examinations</span>
 
-            </a>
+            </a> -->
 
 
             <a
@@ -585,9 +585,9 @@ $recent_exams = $stmt->fetchAll();
                             <?= $total_exams ?>
                         </h3>
 
-                        <a href="exams.php">
+                        <button type="button" class="exams-stat">
                             Manage exams
-                        </a>
+                        </button>
 
                     </div>
 
@@ -670,7 +670,7 @@ $recent_exams = $stmt->fetchAll();
                 </a>
 
 
-                <a
+                <!-- <a
                     href="create_exam.php"
                     class="action-card"
                 >
@@ -693,7 +693,7 @@ $recent_exams = $stmt->fetchAll();
 
                     <i class="fa-solid fa-chevron-right arrow"></i>
 
-                </a>
+                </a> -->
 
 
             </div>
@@ -850,11 +850,11 @@ $recent_exams = $stmt->fetchAll();
                         </div>
 
 
-                        <a href="exams.php">
+                        <!-- <a href="exams.php">
 
                             View All
 
-                        </a>
+                        </a> -->
 
                     </div>
 

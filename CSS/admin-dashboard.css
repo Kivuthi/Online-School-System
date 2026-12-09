@@ -299,6 +299,14 @@ body {
     font-size: 11px;
 }
 
+.exams-stat {
+    text-decoration: none;
+    color: #4f46e5;
+    font-size: 11px;
+    border: none;
+    background: transparent;
+}
+
 /* QUICK ACTIONS */
 
 .section-title {

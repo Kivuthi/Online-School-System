@@ -5,6 +5,8 @@ $fullName = "James Mwangi";
 $email = "james@examportal.com";
 $plainPassword = "James@2027!";
 
+
+
 try {
     $check = $pdo->prepare("SELECT id FROM users WHERE email = ? LIMIT 1");
     $check->execute([$email]);
